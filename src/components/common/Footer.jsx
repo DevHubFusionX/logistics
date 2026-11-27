@@ -1,8 +1,6 @@
-import { useState } from 'react'
 import { Phone, Mail, MapPin, Linkedin, Instagram } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ScheduleDemoModal } from '../../features/landing/components/landing/demo'
 import NewsletterForm from './NewsletterForm'
 
 const quickLinks = [
@@ -21,177 +19,148 @@ const serviceLinks = [
 ]
 
 export default function Footer() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false)
-
   return (
-    <footer className="bg-[#0056B8] text-white px-4 sm:px-14 lg:px-20 pt-16 md:pt-20 pb-12 font-sans relative overflow-hidden">
+    <footer className="bg-[#0056B8] text-white px-4 sm:px-14 lg:px-20 pt-12 md:pt-14 pb-8 font-sans relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto">
 
-        {/* Logo Block */}
-        <div className="mb-10 flex justify-start">
-          <img
-            src="/white.svg"
-            alt="Dara Logo"
-            className="h-4 sm:h-5 w-auto object-contain"
-          />
-        </div>
+        {/* ── MAIN SINGLE-TIER GRID: Brand + Newsletter (Left) & Links (Right) ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-10 text-left">
 
-        {/* ── TOP SECTION: Large Headline & Demo CTA ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-10 md:pb-14 border-b border-white/20">
+          {/* Left Column: Logo, Tagline, Compact Newsletter & Socials */}
+          <div className="lg:col-span-5 flex flex-col items-start space-y-5">
+            <Link to="/" className="inline-block">
+              <img
+                src="/white.svg"
+                alt="Dara Logo"
+                className="h-4 sm:h-5 w-auto object-contain"
+              />
+            </Link>
 
-          {/* Headline and Button */}
-          <div className="lg:col-span-8 flex flex-col items-start text-left">
-            <h2 className="font-heading-unique text-xl sm:text-4.5xl lg:text-5.5xl font-bold leading-tight tracking-tight max-w-2xl">
-              Start shipping with Dara today.
-            </h2>
-            <button
-              onClick={() => setIsDemoOpen(true)}
-              className="mt-4 sm:mt-8 inline-flex items-center justify-center px-6 py-2.5 sm:px-8 sm:py-3.5 bg-white text-[#0056B8] hover:bg-blue-50 active:scale-95 font-bold rounded-full text-xs sm:text-sm transition-all duration-200 shadow-md cursor-pointer"
-            >
-              Book a demo
-            </button>
-          </div>
-
-          {/* Description Block */}
-          <div className="lg:col-span-4 flex flex-col items-start lg:items-end text-left lg:text-right mt-3 lg:mt-0 lg:pt-3">
-            <p className="text-blue-100/90 text-xs sm:text-base leading-relaxed max-w-sm font-body-unique">
-              Book a free discovery call and learn how Dara can help scale your business.
+            <p className="text-blue-100/85 text-xs sm:text-sm leading-relaxed max-w-sm font-body-unique">
+              The digital infrastructure powering Africa&apos;s temperature-controlled supply chain across all 36 states.
             </p>
+
+            {/* Inline Compact Newsletter */}
+            <div className="w-full max-w-sm pt-1">
+              <p className="text-white/60 text-[10px] font-bold tracking-[0.18em] uppercase mb-2.5 font-body-unique">
+                Subscribe for cold-chain insights
+              </p>
+              <NewsletterForm
+                source="Footer"
+                compact
+                helperText=""
+                maxWidthClass="max-w-sm"
+              />
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-4 pt-1 font-body-unique">
+              <a
+                href="https://www.linkedin.com/company/darafort-global-services/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Darafort on LinkedIn"
+                className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-white transition-colors"
+              >
+                <Linkedin className="w-4 h-4 text-blue-200" />
+                <span>LinkedIn</span>
+              </a>
+              <span className="text-white/25">•</span>
+              <a
+                href="https://instagram.com/dara.express"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Darafort on Instagram"
+                className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-white transition-colors"
+              >
+                <Instagram className="w-4 h-4 text-blue-200" />
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
 
-        </div>
+          {/* Right Columns: Company, Services & Contact */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
 
-        {/* ── NEWSLETTER SECTION: Site-Wide Email Subscription ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-10 md:py-12 border-b border-white/20">
+            {/* Column 1: Company Links */}
+            <div>
+              <p className="text-white/45 text-[10px] font-bold tracking-[0.2em] uppercase mb-4 font-body-unique">
+                Company
+              </p>
+              <ul className="space-y-2.5 font-body-unique">
+                {quickLinks.map(({ label, to, href }) => (
+                  <li key={label}>
+                    {href ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <Link
+                        to={to}
+                        className="text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
+                      >
+                        {label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <span className="text-blue-200 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2 font-body-unique">
-              Newsletter
-            </span>
-            <h3 className="font-heading-unique text-xl sm:text-3xl font-bold leading-tight tracking-tight text-white">
-              Subscribe to our newsletter.
-            </h3>
-            <p className="mt-2 text-blue-100/85 text-xs sm:text-sm leading-relaxed max-w-xl font-body-unique">
-              Get cold-chain logistics insights, industry updates, and company announcements delivered straight to your inbox.
-            </p>
-          </div>
-
-          <div className="lg:col-span-5 w-full">
-            <NewsletterForm
-              source="Footer"
-              helperText="Stay updated with Darafort insights. Unsubscribe anytime."
-            />
-          </div>
-
-        </div>
-
-        {/* ── MIDDLE SECTION: Links Grid ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 py-12 md:py-16 text-left">
-
-          {/* Column 1: Company Links */}
-          <div className="col-span-1">
-            <p className="text-white/40 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 font-body-unique">
-              Company
-            </p>
-            <ul className="space-y-3 font-body-unique">
-              {quickLinks.map(({ label, to, href }) => (
-                <li key={label}>
-                  {href ? (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
-                    >
-                      {label}
-                    </a>
-                  ) : (
+            {/* Column 2: Services Links */}
+            <div>
+              <p className="text-white/45 text-[10px] font-bold tracking-[0.2em] uppercase mb-4 font-body-unique">
+                Services
+              </p>
+              <ul className="space-y-2.5 font-body-unique">
+                {serviceLinks.map(({ label, to }) => (
+                  <li key={label}>
                     <Link
                       to={to}
                       className="text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
                     >
                       {label}
                     </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 2: Services Links */}
-          <div className="col-span-1">
-            <p className="text-white/40 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 font-body-unique">
-              Services
-            </p>
-            <ul className="space-y-3 font-body-unique">
-              {serviceLinks.map(({ label, to }) => (
-                <li key={label}>
-                  <Link
-                    to={to}
-                    className="text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Direct Contact */}
-          <div className="col-span-1">
-            <p className="text-white/40 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 font-body-unique">
-              Contact
-            </p>
-            <ul className="space-y-4 font-body-unique">
-              {[
-                { icon: Phone, lines: ['+234 811 577 9007', '+234 912 116 8485'] },
-                { icon: Mail, lines: ['hello@darafort.com', 'contact@darafort.com'] },
-                { icon: MapPin, lines: ['3 Kudirat Abiola Way, Oregun, Lagos'] },
-              ].map(({ icon: Icon, lines }, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <Icon className="w-4 h-4 text-blue-200 mt-0.5 flex-shrink-0" />
-                  <div className="space-y-0.5">
-                    {lines.map(l => (
-                      <p key={l} className="text-xs sm:text-sm text-white/85">{l}</p>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Connect */}
-          <div className="col-span-1">
-            <p className="text-white/40 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 font-body-unique">
-              Connect
-            </p>
-            <div className="flex flex-col gap-3 font-body-unique">
-              <a
-                href="https://www.linkedin.com/company/darafort-global-services/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-blue-200" />
-                LinkedIn
-              </a>
-              <a
-                href="https://instagram.com/dara.express"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-blue-200" />
-                Instagram
-              </a>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            {/* Column 3: Direct Contact */}
+            <div className="col-span-2 sm:col-span-1">
+              <p className="text-white/45 text-[10px] font-bold tracking-[0.2em] uppercase mb-4 font-body-unique">
+                Contact
+              </p>
+              <ul className="space-y-3 font-body-unique">
+                {[
+                  { icon: Phone, lines: ['+234 811 577 9007', '+234 912 116 8485'] },
+                  { icon: Mail, lines: ['hello@darafort.com', 'contact@darafort.com'] },
+                  { icon: MapPin, lines: ['3 Kudirat Abiola Way, Oregun, Lagos'] },
+                ].map(({ icon: Icon, lines }, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <Icon className="w-3.5 h-3.5 text-blue-200 mt-0.5 flex-shrink-0" />
+                    <div className="space-y-0.5">
+                      {lines.map(l => (
+                        <p key={l} className="text-xs sm:text-sm text-white/85">{l}</p>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
           </div>
 
         </div>
 
-        {/* ── BOTTOM SECTION: Large Wordmark with Animated Truck ── */}
-        <div className="hidden md:flex w-full items-center justify-center py-16 border-t border-white/10 select-none overflow-hidden text-center">
+        {/* ── BOTTOM SECTION: Sleek Wordmark with Animated Truck ── */}
+        <div className="hidden md:flex w-full items-center justify-center py-8 border-t border-white/15 select-none overflow-hidden text-center">
           <div className="flex items-center justify-center gap-2 hover:scale-[1.02] transition-all duration-700 cursor-pointer relative">
 
             {/* Wrapper for the letters */}
@@ -301,7 +270,7 @@ export default function Footer() {
         </div>
 
         {/* ── COPYRIGHT ROW ── */}
-        <div className="border-t border-white/20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left font-body-unique text-xs text-blue-100/60">
+        <div className="border-t border-white/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left font-body-unique text-xs text-blue-100/60">
           <p>
             © {new Date().getFullYear()} DarafortLogistics. All rights reserved.
           </p>
@@ -316,8 +285,6 @@ export default function Footer() {
         </div>
 
       </div>
-
-      <ScheduleDemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
     </footer>
   )
 }

@@ -356,21 +356,21 @@ export default function BlogPost() {
           </motion.article>
 
           {/* Article Newsletter CTA */}
-          <div className="mt-10 bg-[#0056B8] rounded-3xl p-8 sm:p-10 text-white shadow-xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="mt-8 bg-[#0056B8] rounded-lg sm:rounded-xl px-5 py-6 sm:px-8 sm:py-8 text-white shadow-md">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
               <div className="lg:col-span-7 text-left">
-                <p className="font-body-unique text-blue-200 font-bold text-xs tracking-[0.2em] uppercase mb-2">
+                <p className="font-body-unique text-blue-200 font-semibold text-[10px] tracking-[0.18em] uppercase mb-1.5">
                   Newsletter
                 </p>
-                <h3 className="font-heading-unique font-extrabold text-xl sm:text-2xl text-white mb-2">
+                <h3 className="font-heading-unique font-semibold text-lg sm:text-xl text-white mb-1.5">
                   Enjoyed this article? Get more cold-chain insights.
                 </h3>
-                <p className="font-body-unique text-blue-100/80 text-sm">
+                <p className="font-body-unique text-blue-100/85 text-xs sm:text-sm font-normal">
                   Subscribe to receive future industry reports and logistics best practices directly in your inbox.
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <NewsletterForm source="Blog Article" />
+                <NewsletterForm source="Blog Article" compact />
               </div>
             </div>
           </div>
