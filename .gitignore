@@ -14,8 +14,9 @@ bundle-stats.html
 *.local
 
 # Environment variables
+.env
 .env.*.local
-.env.example
+!.env.example
 
 # Editor directories and files
 !.vscode/extensions.json

@@ -42,66 +42,6 @@ const fallbackPosts = [
   },
 ]
 
-function NewsletterForm() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('idle')
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!email.trim()) return
-    setStatus('loading')
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
-          subject: 'New Newsletter Subscriber — Dara Resources',
-          from_name: 'Dara Resources Newsletter',
-          message: `New subscriber: ${email}`,
-        }),
-      })
-      const data = await res.json()
-      if (!data.success) throw new Error('Failed')
-      setStatus('success')
-      setEmail('')
-    } catch {
-      setStatus('error')
-    }
-  }
-
-  if (status === 'success') {
-    return (
-      <p className="font-body-unique text-white/80 text-sm font-semibold">
-        ✓ You're subscribed. Expect your first edition soon.
-      </p>
-    )
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="Enter your email"
-        className="font-body-unique flex-1 px-5 py-3 rounded-sm bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-white/50"
-      />
-      <button
-        type="submit"
-        disabled={status === 'loading'}
-        className="font-body-unique px-6 py-3 bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-bold rounded-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer"
-      >
-        {status === 'loading' ? 'Sending…' : 'Subscribe'}
-      </button>
-      {status === 'error' && (
-        <p className="font-body-unique text-white/60 text-xs mt-1">Something went wrong. Try again.</p>
-      )}
-    </form>
-  )
-}
-
 export default function Blog() {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
@@ -524,45 +464,12 @@ export default function Blog() {
 
       {/* Demo notice */}
       {error === 'demo' && (
-        <div className="text-center pb-8">
+        <div className="text-center pb-16">
           <p className="text-xs text-slate-400 bg-slate-100 px-4 py-2 rounded-lg inline-block">
             Showing demo content • Publish posts on your WordPress blog to see them here
           </p>
         </div>
       )}
-
-      {/* Newsletter CTA */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-[#0056B8] rounded-3xl p-8 sm:p-12 lg:p-14 text-white text-left relative overflow-hidden shadow-xl"
-          >
-            <div className="max-w-xl">
-              <p className="font-body-unique text-blue-300 font-bold text-xs tracking-[0.2em] uppercase mb-4">Newsletter</p>
-              <h2 className="font-heading-unique font-extrabold text-white text-2xl sm:text-3xl mb-3 leading-tight">
-                Stay ahead of the cold chain.
-              </h2>
-              <p className="font-body-unique text-white/70 text-sm leading-relaxed mb-8">
-                Expert insights on pharma transport, reefer tech, and cold chain best practices — straight to your inbox.
-              </p>
-              <NewsletterForm />
-            </div>
-
-            {/* Decorative circle */}
-            <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none scale-110 translate-x-12 translate-y-12">
-              <svg className="w-80 h-80 text-white" viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-                <circle cx="50" cy="50" r="28" stroke="currentColor" strokeWidth="1" />
-                <circle cx="50" cy="50" r="16" stroke="currentColor" strokeWidth="1" strokeDasharray="5 5" />
-              </svg>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   )
 }

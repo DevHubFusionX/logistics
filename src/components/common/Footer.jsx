@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Linkedin, Instagram } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ScheduleDemoModal } from '../../features/landing/components/landing/demo'
+import NewsletterForm from './NewsletterForm'
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -36,8 +37,8 @@ export default function Footer() {
           />
         </div>
 
-        {/* ── TOP SECTION: Large Headline & Action ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-10 md:pb-16 border-b border-white/20">
+        {/* ── TOP SECTION: Large Headline & Demo CTA ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-10 md:pb-14 border-b border-white/20">
 
           {/* Headline and Button */}
           <div className="lg:col-span-8 flex flex-col items-start text-left">
@@ -46,7 +47,7 @@ export default function Footer() {
             </h2>
             <button
               onClick={() => setIsDemoOpen(true)}
-              className="mt-4 sm:mt-8 inline-flex items-center justify-center px-6 py-2.5 sm:px-8 sm:py-3.5 bg-white text-[#0056B8] hover:bg-blue-50 active:scale-95 font-bold rounded-full text-xs sm:text-sm transition-all duration-200 shadow-md"
+              className="mt-4 sm:mt-8 inline-flex items-center justify-center px-6 py-2.5 sm:px-8 sm:py-3.5 bg-white text-[#0056B8] hover:bg-blue-50 active:scale-95 font-bold rounded-full text-xs sm:text-sm transition-all duration-200 shadow-md cursor-pointer"
             >
               Book a demo
             </button>
@@ -57,6 +58,30 @@ export default function Footer() {
             <p className="text-blue-100/90 text-xs sm:text-base leading-relaxed max-w-sm font-body-unique">
               Book a free discovery call and learn how Dara can help scale your business.
             </p>
+          </div>
+
+        </div>
+
+        {/* ── NEWSLETTER SECTION: Site-Wide Email Subscription ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-10 md:py-12 border-b border-white/20">
+
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            <span className="text-blue-200 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2 font-body-unique">
+              Newsletter
+            </span>
+            <h3 className="font-heading-unique text-xl sm:text-3xl font-bold leading-tight tracking-tight text-white">
+              Subscribe to our newsletter.
+            </h3>
+            <p className="mt-2 text-blue-100/85 text-xs sm:text-sm leading-relaxed max-w-xl font-body-unique">
+              Get cold-chain logistics insights, industry updates, and company announcements delivered straight to your inbox.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 w-full">
+            <NewsletterForm
+              source="Footer"
+              helperText="Stay updated with Darafort insights. Unsubscribe anytime."
+            />
           </div>
 
         </div>
@@ -121,7 +146,7 @@ export default function Footer() {
             <ul className="space-y-4 font-body-unique">
               {[
                 { icon: Phone, lines: ['+234 811 577 9007', '+234 912 116 8485'] },
-                { icon: Mail, lines: ['hello@darafort.com', 'contact@darfort.com'] },
+                { icon: Mail, lines: ['hello@darafort.com', 'contact@darafort.com'] },
                 { icon: MapPin, lines: ['3 Kudirat Abiola Way, Oregun, Lagos'] },
               ].map(({ icon: Icon, lines }, i) => (
                 <li key={i} className="flex items-start gap-3">

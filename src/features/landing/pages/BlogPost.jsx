@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Calendar, User, Clock, ArrowLeft, Tag, MessageCircle, Heart, Share2 } from 'lucide-react'
 import { wordpressApi, stripHtml, formatDate, calculateReadTime } from '@/services/wordpressService'
 import SEO from '@/components/common/SEO'
+import NewsletterForm from '@/components/common/NewsletterForm'
 
 export default function BlogPost() {
   const { slug } = useParams()
@@ -353,6 +354,26 @@ export default function BlogPost() {
               </button>
             </div>
           </motion.article>
+
+          {/* Article Newsletter CTA */}
+          <div className="mt-10 bg-[#0056B8] rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 text-left">
+                <p className="font-body-unique text-blue-200 font-bold text-xs tracking-[0.2em] uppercase mb-2">
+                  Newsletter
+                </p>
+                <h3 className="font-heading-unique font-extrabold text-xl sm:text-2xl text-white mb-2">
+                  Enjoyed this article? Get more cold-chain insights.
+                </h3>
+                <p className="font-body-unique text-blue-100/80 text-sm">
+                  Subscribe to receive future industry reports and logistics best practices directly in your inbox.
+                </p>
+              </div>
+              <div className="lg:col-span-5">
+                <NewsletterForm source="Blog Article" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

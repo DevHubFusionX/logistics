@@ -5,6 +5,7 @@ import {
     Briefcase, Globe, ChevronDown, Clock, Shield, Zap
 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { submitLeadToSheet, getNewsletterWebhookUrl } from '@/services/newsletterService'
 
 export default function ScheduleDemoModal({ isOpen, onClose }) {
     const [formData, setFormData] = useState({
@@ -41,20 +42,42 @@ export default function ScheduleDemoModal({ isOpen, onClose }) {
             : 'Not specified'
 
         try {
-            const response = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
-                    subject: `New Demo Request from ${formData.fullName}`,
-                    from_name: 'DarafortDemo Form',
-                    to: 'contact@darfort.com',
-                    ...formData,
-                    productsOfInterest: productsString,
-                    message: `
+            const sheetUrl = getNewsletterWebhookUrl()
+            const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+            const tasks = []
+
+            if (sheetUrl) {
+                tasks.push(
+                    submitLeadToSheet({
+                        inquiryType: 'Demo Request',
+                        email: formData.email,
+                        name: formData.fullName,
+                        phone: formData.phoneNumber,
+                        company: formData.company,
+                        subject: `${formData.industry} — ${productsString}`,
+                        details: `Job Title: ${formData.jobTitle}\nIndustry: ${formData.industry}\nProducts of Interest: ${productsString}`,
+                        newsletterOptIn: true,
+                        source: 'Book a Demo Modal',
+                    })
+                )
+            }
+
+            if (web3Key) {
+                tasks.push(
+                    fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            access_key: web3Key,
+                            subject: `New Demo Request from ${formData.fullName}`,
+                            from_name: 'Darafort Demo Form',
+                            to: 'contact@darafort.com',
+                            ...formData,
+                            productsOfInterest: productsString,
+                            message: `
 Demo Request Details:
 ---------------------
 Full Name: ${formData.fullName}
@@ -64,17 +87,29 @@ Company: ${formData.company}
 Job Title: ${formData.jobTitle}
 Industry: ${formData.industry}
 Products of Interest: ${productsString}
-                    `.trim()
-                })
-            })
+                            `.trim()
+                        })
+                    }).then(async (res) => {
+                        const data = await res.json()
+                        if (!data.success) throw new Error(data.message || 'Web3Forms submission failed')
+                        return data
+                    })
+                )
+            }
 
-            const data = await response.json()
+            if (tasks.length === 0) {
+                throw new Error('Submission service is not configured yet. Please set VITE_NEWSLETTER_SHEET_URL.')
+            }
 
-            if (data.success) {
+            const results = await Promise.allSettled(tasks)
+            const anySucceeded = results.some(r => r.status === 'fulfilled')
+
+            if (anySucceeded) {
                 setIsSuccess(true)
                 toast.success('Demo scheduled successfully!')
             } else {
-                throw new Error(data.message || 'Submission failed')
+                const firstErr = results.find(r => r.status === 'rejected')?.reason
+                throw new Error(firstErr?.message || 'Submission failed')
             }
         } catch (error) {
             console.error('Form submission error:', error)

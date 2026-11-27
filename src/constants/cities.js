@@ -1,10 +1,13 @@
 export const NIGERIAN_CITIES = [
   'Lagos',
-  'Abuja',
-  'Warri',
+  'Ibadan',
   'Benin City',
+  'Warri',
+  'Onitsha',
   'Enugu',
-  'Port Harcourt'
+  'Port Harcourt',
+  'Abuja',
+  'Kano'
 ]
 
 export const DEFAULT_CITY = 'Lagos'

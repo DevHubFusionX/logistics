@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '@/components/common/SEO'
 import httpClient from '@/services/httpClient'
+import { submitLeadToSheet, getNewsletterWebhookUrl } from '@/services/newsletterService'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -46,7 +47,7 @@ export default function Contact() {
     origin: '',
     volume: '',
     requirement: '',
-    consent: false
+    consent: true
   })
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -58,8 +59,6 @@ export default function Contact() {
     setError('')
 
     try {
-      // Map frontend form fields to backend Contact model:
-      // { name (required), email (required), phone (optional), subject (required), message (required) }
       const requirementLabels = {
         pharma: 'Pharmaceuticals & Vaccines Logistics',
         frozen: 'Frozen Foods & Cold Storage Transport',
@@ -67,22 +66,70 @@ export default function Contact() {
         haulage: 'Dedicated Fleet Refrigerated Haulage',
       }
 
-      const payload = {
-        name: `${form.firstName} ${form.lastName}`.trim(),
-        email: form.email,
-        phone: form.phone || undefined,
-        subject: requirementLabels[form.requirement] || form.requirement || 'General Enquiry',
-        message: [
-          `Origin: ${form.origin || 'Not specified'}`,
-          `Expected Volume: ${form.volume || 'Not specified'}`,
-          `Website: ${form.website || 'Not provided'}`,
-        ].join('\n'),
-      }
+      const fullName = `${form.firstName} ${form.lastName}`.trim()
+      const subjectLabel = requirementLabels[form.requirement] || form.requirement || 'General Enquiry'
+      const detailsText = [
+        `Origin: ${form.origin || 'Not specified'}`,
+        `Expected Volume: ${form.volume || 'Not specified'}`,
+        `Website: ${form.website || 'Not provided'}`,
+      ].join('\n')
 
-      await httpClient.request('/contact/', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      })
+      const sheetUrl = getNewsletterWebhookUrl()
+      const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+
+      if (sheetUrl) {
+        await submitLeadToSheet({
+          inquiryType: 'Contact Form',
+          email: form.email,
+          name: fullName,
+          phone: form.phone || '',
+          company: form.website || '',
+          subject: subjectLabel,
+          details: detailsText,
+          newsletterOptIn: Boolean(form.consent),
+          source: 'Contact Page',
+        })
+        // Best-effort sync to backend if ever online
+        httpClient.request('/contact/', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: fullName,
+            email: form.email,
+            phone: form.phone || undefined,
+            subject: subjectLabel,
+            message: detailsText,
+          }),
+        }).catch(() => {})
+      } else if (web3Key) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `New Contact Enquiry: ${subjectLabel} — ${fullName}`,
+            from_name: 'Darafort Contact Page',
+            to: 'contact@darafort.com',
+            name: fullName,
+            email: form.email,
+            phone: form.phone || '',
+            newsletter_opt_in: form.consent ? 'Yes' : 'No',
+            message: detailsText,
+          }),
+        })
+        const data = await res.json()
+        if (!data.success) throw new Error(data.message || 'Submission failed')
+      } else {
+        await httpClient.request('/contact/', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: fullName,
+            email: form.email,
+            phone: form.phone || undefined,
+            subject: subjectLabel,
+            message: detailsText,
+          }),
+        })
+      }
 
       setSent(true)
     } catch (err) {
@@ -329,7 +376,6 @@ export default function Contact() {
                   <input
                     type="checkbox"
                     id="consent"
-                    required
                     checked={form.consent}
                     onChange={e => setForm(f => ({ ...f, consent: e.target.checked }))}
                     className="w-4 h-4 rounded border-slate-300 text-[#0056B8] focus:ring-[#0056B8] mt-1 cursor-pointer"
