@@ -263,30 +263,28 @@ export default function About() {
       </section>
 
       {/* Call to Action */}
-      <section className="bg-white pb-20 max-w-7xl mx-auto px-6 md:px-12">
-        <div className="bg-[#0056B8] rounded-3xl p-8 sm:p-12 lg:p-14 text-white text-left relative overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="bg-white pb-12 sm:pb-16 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10">
+        <div className="bg-[#0056B8] rounded-lg sm:rounded-xl px-5 py-7 sm:px-10 sm:py-11 lg:px-14 text-white text-left relative overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
 
           <div className="lg:col-span-7 relative z-10">
-            <p className="text-blue-300 font-bold text-xs tracking-[0.2em] uppercase mb-4">Work with us</p>
-            <h2 className="font-heading-unique font-extrabold text-white text-2xl sm:text-3xl lg:text-4xl leading-tight mb-5">
-              Ready to move your
-              <br />
-              cargo with Dara?
+            <p className="text-blue-200 font-semibold text-[10px] tracking-[0.18em] uppercase mb-2 sm:mb-3">Work with us</p>
+            <h2 className="font-heading-unique font-semibold text-white text-lg sm:text-2xl lg:text-3xl leading-snug mb-3 sm:mb-4">
+              Ready to move your cargo with Dara?
             </h2>
-            <p className="font-body-unique text-white/70 text-sm sm:text-base leading-relaxed mb-8 max-w-md">
+            <p className="font-body-unique text-white/80 text-xs sm:text-sm font-normal leading-relaxed mb-5 sm:mb-6 max-w-md">
               Join businesses across Nigeria who trust Dara to move their most sensitive cargo — on time, every time.
             </p>
 
-            <div className="flex flex-wrap gap-3.5">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
               <Link
                 to="/booking/request"
-                className="font-body-unique inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0056B8] hover:bg-blue-50 font-bold rounded-sm text-xs sm:text-sm transition-all active:scale-[0.98] shadow-md"
+                className="font-body-unique inline-flex items-center gap-1.5 px-5 py-2.5 bg-white text-[#0056B8] hover:bg-blue-50 font-semibold rounded-lg text-xs sm:text-sm transition-all active:scale-[0.98] shadow-sm"
               >
                 Get a free quote <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/contact"
-                className="font-body-unique inline-flex items-center gap-2 px-6 py-3 border border-white/25 hover:bg-white/10 text-white font-bold rounded-sm text-xs sm:text-sm transition-all"
+                className="font-body-unique inline-flex items-center gap-1.5 px-5 py-2.5 border border-white/25 hover:bg-white/10 text-white font-semibold rounded-lg text-xs sm:text-sm transition-all"
               >
                 Contact us
               </Link>
@@ -294,14 +292,14 @@ export default function About() {
           </div>
 
           {/* Quick stats highlights */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4 relative z-10 w-full">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 relative z-10 w-full">
             {stats.map(({ value, label }) => (
               <div
                 key={label}
-                className="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-5 py-4 text-left"
+                className="bg-white/10 backdrop-blur border border-white/10 rounded-lg sm:rounded-xl px-4 py-3.5 text-left"
               >
-                <p className="font-heading-unique font-extrabold text-white text-xl sm:text-2xl mb-1 leading-none">{value}</p>
-                <p className="font-body-unique text-white/50 text-[10px] leading-snug">{label}</p>
+                <p className="font-heading-unique font-semibold text-white text-base sm:text-xl mb-1 leading-none">{value}</p>
+                <p className="font-body-unique text-white/60 text-[10px] leading-snug">{label}</p>
               </div>
             ))}
           </div>
